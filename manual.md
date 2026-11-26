@@ -107,6 +107,21 @@ Lo único que debes revisar es la carpeta donde se guardará la grabación:
 
 ![Elegir la ruta de grabación](assets/cap5.png)
 
+### ¿Ya tenías el perfil de antes? Actualízalo
+
+Si importaste el perfil antes del 26 de noviembre de 2026, tiene la configuración antigua: el vídeo ocupa más y a veces los archivos pasan de 50 MB y no caben en Aules. Cámbialo a mano en **Ajustes → Salida**, pestaña **Grabación**, y deja estos valores:
+
+- **Control de la frecuencia**: `CRF`
+- **CRF**: `23`
+- **Opciones x264 (separadas por espacio)**: `vbv-maxrate=250 vbv-bufsize=250`
+- **Intervalo de fotogramas clave (0=auto)**: `60`
+- **Dividir archivo automáticamente**: activado, con **Dividir por tamaño**
+- **Tamaño de división**: `45` MB
+
+Pulsa **OK**. No cambies nada más.
+
+También puedes borrar el perfil viejo (**Perfil → Eliminar**, después de activar otro) e importar el nuevo `EXAMEN_OBS.zip` como en el paso 1. En ese caso vuelve a elegir la carpeta de grabación (paso 4).
+
 ---
 
 ## Paso 5 — Grabar el examen
@@ -117,5 +132,5 @@ Lo único que debes revisar es la carpeta donde se guardará la grabación:
 4. Al terminar, pulsa **Detener grabación**.
 5. Sube el archivo de vídeo resultante (está en la carpeta que elegiste en el paso 4) junto con la solución del examen, tal como te indique tu profesor/a.
 
-⚠️ OBS divide automáticamente la grabación en varios archivos de unos 45 MB (unos 40 minutos de grabación cada uno), porque Aules no admite ficheros de más de 50 MB. En un examen de más de 40 minutos tendrás varios vídeos con la fecha y hora en el nombre: **súbelos todos**, no solo el último.
+⚠️ OBS divide automáticamente la grabación en varios archivos de unos 45 MB, porque Aules no admite ficheros de más de 50 MB. Cuánto dura cada archivo depende de lo que se mueva tu pantalla: si cambia poco, un solo archivo dura varias horas, y con mucho movimiento (por ejemplo, un vídeo a pantalla completa) puede durar unos 20 minutos. Si te salen varios vídeos con la fecha y hora en el nombre, **súbelos todos**, no solo el último.
 

@@ -30,8 +30,9 @@ El alumnado solo tiene que importar la plantilla, escribir su nombre y elegir d�
 | Fotogramas | 1 FPS | Para vigilar un examen basta con una imagen por segundo, y así el vídeo pesa muy poco |
 | Resolución | Lienzo 1920×1080, salida 1280×720 | Se lee el texto de la pantalla sin disparar el tamaño del archivo |
 | Formato | MP4 híbrido | Si OBS se cierra de golpe, el vídeo se sigue pudiendo abrir, y se reproduce en cualquier sitio (necesita OBS 30.2 o posterior) |
-| Bitrate de vídeo | 150 kbps (x264, CBR) | Unos 65 MB por hora de examen |
-| División de archivos | Cada 45 MB (unos 40 minutos) | Aules no admite ficheros de más de 50 MB por entrega (límite del sitio, no del curso). Un examen largo genera varios archivos; el manual avisa de que se suban todos y la tarea del examen debe admitir varios ficheros |
+| Calidad de vídeo | x264, CRF 23 con tope de 250 kbps (`vbv-maxrate=250 vbv-bufsize=250`) | Con CRF el codificador solo gasta bits cuando la pantalla cambia. En un examen la pantalla está casi quieta y el vídeo sale a unos 30 kbps (unos 15 MB por hora). El tope de 250 kbps limita el peor caso a unos 110 MB por hora |
+| Fotogramas clave | Cada 60 s (`keyint_sec=60`) | OBS solo puede cortar el archivo en un fotograma clave. Con el valor automático (250 fotogramas, más de 4 minutos a 1 FPS) el archivo seguía creciendo varios MB después de llegar al tamaño de división y se pasaba de los 50 MiB de Aules. Con 60 s se pasa como mucho unos 2 MiB, a cambio de que el vídeo ocupe un 15 % más |
+| División de archivos | Cada 45 MB | Aules no admite ficheros de más de 50 MB por entrega (límite del sitio, no del curso; en realidad 50 MiB = 52 428 800 bytes). Con fotogramas clave cada 60 s, un archivo llega como mucho a unos 47 MiB. Con CRF la duración de cada archivo depende de lo que se mueva la pantalla: de unos 20 minutos a varias horas. Si salen varios archivos, el manual avisa de que se suban todos y la tarea del examen debe admitir varios ficheros |
 | Audio | Sin fuentes de audio | No se graba sonido; el MP4 lleva una pista en silencio (FFmpeg AAC) |
 | Reloj | HTML incrustado como URL `data:` | No depende de rutas de archivo ni de conexión a internet |
 | Ruta de grabación | Sin fijar | Cada estudiante elige su carpeta (paso 4 del manual) |
